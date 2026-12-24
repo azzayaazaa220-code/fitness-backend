@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:8080
+@token = paste-admin-jwt-here
+@memberId = paste-mongodb-id-here
+
+### Register a regular user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Member",
+  "email": "member@example.com",
+  "password": "ChangeMe123"
+}
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "member@example.com",
+  "password": "ChangeMe123"
+}
+
+### List members (ADMIN JWT required)
+GET {{baseUrl}}/api/members
+Authorization: Bearer {{token}}
+
+### Search members
+GET {{baseUrl}}/api/members/search?query=member
+Authorization: Bearer {{token}}
+
+### Delete member by MongoDB string ID
+DELETE {{baseUrl}}/api/members/{{memberId}}
+Authorization: Bearer {{token}}
